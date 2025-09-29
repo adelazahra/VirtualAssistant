@@ -1,0 +1,622 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Virtual Assistant Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7f9fc; /* Very light blue/gray background */
+            color: #1f2937;
+        }
+        .header-gradient {
+            background: linear-gradient(135deg, #4c66f5 0%, #0093E9 100%);
+        }
+        .text-gradient {
+            background: -webkit-linear-gradient(45deg, #4c66f5, #0093E9);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        /* Styles for Carousel */
+        .service-card-image-container {
+            /* Defines the fixed height for the carousel viewport */
+            height: 256px; 
+            width: 100%;
+            position: relative;
+        }
+        .service-card-image {
+            /* Styles for the individual image slides */
+            width: 100%;
+            height: 100%; 
+            object-fit: cover;
+            position: absolute; 
+            top: 0;
+            left: 0;
+            opacity: 0; /* Hidden by default */
+        }
+        .service-card-image.active {
+            opacity: 1; /* Shown when active */
+        }
+        .dot {
+            width: 8px;
+            height: 8px;
+            background-color: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: background-color 0.3s;
+        }
+        .dot.active {
+            background-color: #4c66f5; /* Primary color */
+            outline: 2px solid rgba(255, 255, 255, 0.8);
+        }
+        /* End Styles for Carousel */
+
+        /* Custom Styles for Skill/Tool List Items */
+        .tool-item {
+            @apply flex items-center space-x-4 p-4 bg-white rounded-xl shadow-lg border border-gray-100 transition duration-200 hover:shadow-xl;
+        }
+        .skill-item {
+            @apply flex items-start space-x-4 p-4 bg-white rounded-xl shadow-lg border border-gray-100 transition duration-200 hover:shadow-xl;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-white shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex-shrink-0">
+                    <span class="text-xl font-bold text-gradient">Adela | Virtual Assistant</span>
+                </div>
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-4">
+                        <a href="#services" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Services</a>
+                        <a href="#skills" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Skills</a>
+                        <!-- Certificates Link -->
+                        <a href="#certificates" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Certificates</a> 
+                        <!-- Updated link to point to Testimonials/Results section -->
+                        <a href="#testimonials" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Results</a>
+                        <a href="#contact" class="text-gray-600 hover:text-blue-600 px-3 py-2 rounded-md text-sm font-medium transition duration-150">Contact</a>
+                    </div>
+                </div>
+                <!-- Mobile Menu Button (Hamburger Icon) -->
+                <button id="mobile-menu-button" type="button" class="md:hidden text-gray-500 hover:text-gray-700 p-2 rounded-md focus:outline-none focus:ring-2 focus:ring-inset focus:ring-blue-500 transition duration-150">
+                    <svg class="h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu (Hidden by default, toggled by JS) -->
+        <div id="mobile-menu" class="hidden md:hidden">
+            <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+                <a href="#services" class="block text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium transition duration-150">Services</a>
+                <a href="#skills" class="block text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium transition duration-150">Skills</a>
+                <a href="#certificates" class="block text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium transition duration-150">Certificates</a>
+                <a href="#testimonials" class="block text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium transition duration-150">Results</a>
+                <a href="#contact" class="block text-gray-600 hover:bg-gray-50 hover:text-blue-600 px-3 py-2 rounded-md text-base font-medium transition duration-150">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section (Picture Position Updated) -->
+    <section class="py-20 sm:py-32 bg-white" id="home">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col items-center justify-center">
+                
+                <div class="w-full text-center">
+                    <h1 class="text-5xl sm:text-6xl font-extrabold leading-tight mb-4">
+                        Streamline Your Success with a <span class="text-gradient">Dedicated VA</span>
+                    </h1>
+                    <p class="text-xl text-gray-600 mb-8 max-w-4xl mx-auto">
+                        I am a professional Virtual Assistant specializing in **executive support, project coordination, and seamless workflow automation.** Focus on your core business; I'll handle the rest.
+                    </p>
+
+                    <!-- Profile Picture Container (MOVED HERE) -->
+                    <!-- Added mt-8 margin to separate it from the text above -->
+                    <div class="mt-8 mb-8 flex flex-col items-center">
+                        <img src="https://placehold.co/150x150/4c66f5/fff?text=Your+Photo" 
+                             alt="Virtual Assistant Professional Profile Picture" 
+                             class="w-36 h-36 object-cover rounded-full shadow-xl border-4 border-white ring-4 ring-blue-200">
+                        <p class="text-xs text-center text-gray-500 mt-2 italic">
+                            *ACTION: Replace this image URL with your professional photo link.*
+                        </p>
+                    </div>
+                    <!-- End Profile Picture -->
+                    
+                    <a href="#contact" class="inline-block px-8 py-3 text-lg font-semibold text-white header-gradient rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 ease-in-out">
+                        Book a Free Consultation
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services & Integrated Portfolio Section (Now with Carousels) -->
+    <section class="py-16 sm:py-24" id="services">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">My Core Services & Visual Portfolio</h2>
+            <p class="text-xl text-center text-gray-600 mb-12 max-w-4xl mx-auto">
+                Each service is showcased with a tangible, cycling gallery of the quality work I deliver, so you can see results immediately.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+                
+                <!-- Service 1: Email & Inbox Management -->
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-100 transform hover:translate-y-[-4px] transition duration-300">
+                    <!-- Carousel Container -->
+                    <div id="email-inbox-carousel" class="relative service-card-image-container rounded-t-xl overflow-hidden bg-gray-200">
+                        <!-- Image Slides will be injected by JavaScript -->
+                        <div class="absolute inset-x-0 bottom-0 flex justify-center p-2 space-x-1" id="dots-email-inbox-carousel">
+                            <!-- Carousel Dots will be injected here by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold mb-3 text-blue-600 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" />
+                                <path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" />
+                            </svg>
+                            Email & Inbox Management
+                        </h3>
+                        <p class="text-gray-600 mt-4">Handling filtering, prioritizing, scheduling follow-ups, and drafting professional responses to maintain Inbox Zero, ensuring all critical communications are addressed promptly.</p>
+                        <span class="inline-block mt-4 text-xs font-semibold text-gray-800 bg-gray-200 px-3 py-1 rounded-full">Sample: Implemented custom label & filter rules.</span>
+                    </div>
+                </div>
+
+                <!-- Service 2: Scheduling & Travel Coordination -->
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-100 transform hover:translate-y-[-4px] transition duration-300">
+                    <!-- Carousel Container -->
+                    <div id="scheduling-travel-carousel" class="relative service-card-image-container rounded-t-xl overflow-hidden bg-gray-200">
+                        <!-- Image Slides will be injected by JavaScript -->
+                        <div class="absolute inset-x-0 bottom-0 flex justify-center p-2 space-x-1" id="dots-scheduling-travel-carousel">
+                            <!-- Carousel Dots will be injected here by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold mb-3 text-blue-600 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M6 2a1 1 0 00-1 1v1H4a2 2 0 00-2 2v10a2 2 0 002 2h12a2 2 0 002-2V6a2 2 0 00-2-2h-1V3a1 1 0 10-2 0v1H7V3a1 1 0 00-1-1zm0 5a1 1 0 000 2h8a1 1 0 100-2H6z" clip-rule="evenodd" />
+                            </svg>
+                            Scheduling & Travel Coordination
+                        </h3>
+                        <p class="text-gray-600 mt-4">Complex calendar coordination, booking flights, accommodations, and creating detailed, cross-timezone itineraries that minimize friction and delay.</p>
+                        <span class="inline-block mt-4 text-xs font-semibold text-gray-800 bg-gray-200 px-3 py-1 rounded-full">Sample: Multi-city business trip documentation.</span>
+                    </div>
+                </div>
+
+                <!-- Service 3: Document & Data Entry -->
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-100 transform hover:translate-y-[-4px] transition duration-300">
+                    <!-- Carousel Container -->
+                    <div id="document-data-carousel" class="relative service-card-image-container rounded-t-xl overflow-hidden bg-gray-200">
+                        <!-- Image Slides will be injected by JavaScript -->
+                        <div class="absolute inset-x-0 bottom-0 flex justify-center p-2 space-x-1" id="dots-document-data-carousel">
+                            <!-- Carousel Dots will be injected here by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold mb-3 text-blue-600 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M10 2a8 8 0 100 16 8 8 0 000-16zM8.04 13.96a.75.75 0 011.06 0l2 2a.75.75 0 01-1.06 1.06L9 15.06l-1.46 1.46a.75.75 0 11-1.06-1.06l2-2z" clip-rule="evenodd" />
+                            </svg>
+                            Document & Data Entry
+                        </h3>
+                        <p class="text-gray-600 mt-4">Creating professional presentations, maintaining complex spreadsheets, transcribing notes, and organizing cloud storage for quick, secure access.</p>
+                        <span class="inline-block mt-4 text-xs font-semibold text-gray-800 bg-gray-200 px-3 py-1 rounded-full">Sample: Investor pitch deck design.</span>
+                    </div>
+                </div>
+                
+                <!-- Service 4: Social Media & Content Support -->
+                <div class="bg-white rounded-xl shadow-2xl overflow-hidden border border-gray-100 transform hover:translate-y-[-4px] transition duration-300">
+                    <!-- Carousel Container -->
+                    <div id="social-media-carousel" class="relative service-card-image-container rounded-t-xl overflow-hidden bg-gray-200">
+                        <!-- Image Slides will be injected by JavaScript -->
+                        <div class="absolute inset-x-0 bottom-0 flex justify-center p-2 space-x-1" id="dots-social-media-carousel">
+                            <!-- Carousel Dots will be injected here by JavaScript -->
+                        </div>
+                    </div>
+
+                    <div class="p-8">
+                        <h3 class="text-3xl font-bold mb-3 text-blue-600 flex items-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 mr-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path fill-rule="evenodd" d="M15 8a3 3 0 10-2.977-2.977l-4.444 2.222a3 3 0 100 5.555l4.444 2.222A3 3 0 1018 12a3 3 0 00-3-4z" clip-rule="evenodd" />
+                            </svg>
+                            Social Media & Content Support
+                        </h3>
+                        <p class="text-gray-600 mt-4">Scheduling posts, light content creation, community engagement monitoring, and basic performance reporting for key platforms to maintain a consistent online presence.</p>
+                        <span class="inline-block mt-4 text-xs font-semibold text-gray-800 bg-gray-200 px-3 py-1 rounded-full">Sample: Weekly content plan and engagement report.</span>
+                    </div>
+                </div>
+
+            </div>
+            
+            <p class="text-md italic text-center text-gray-500 mt-12">
+                *ACTION REQUIRED: To complete this visual portfolio, please replace the placeholder images (in the JavaScript `carouselConfig`) with your actual previous work samples.*
+            </p>
+        </div>
+    </section>
+
+    <!-- Skills and Tools Section (UPDATED) -->
+    <section class="py-16 sm:py-24 bg-gray-50" id="skills">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Updated Title -->
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Tools and Skills</h2>
+            <p class="text-xl text-center text-gray-600 mb-12 max-w-4xl mx-auto">
+                Proficient in industry-leading **tools** and equipped with crucial **soft skills** for maximum productivity and seamless integration.
+            </p>
+
+            <!-- New two-column list layout -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-10 max-w-5xl mx-auto">
+                
+                <!-- Tools Column -->
+                <div class="bg-white p-6 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-600 text-center">Tools (Tech Stack)</h3>
+                    <ul class="space-y-4">
+                        
+                        <!-- Tool 1: Microsoft Office -->
+                        <li class="tool-item">
+                            <!-- Tool Icon Placeholder - Replace with actual logo SVG -->
+                            <svg class="h-8 w-8 text-blue-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8 14H7v-2h4v2zm4 0h-3v-2h3v2zm4-4h-4v-2h4v2zm-4-2H7v-2h4v2zm4-2h-3V7h3v2zM7 9v2h4V9H7z"/>
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Microsoft Office (Word, Excel, PowerPoint, Outlook)</span>
+                        </li>
+
+                        <!-- Tool 2: Google Workspace -->
+                        <li class="tool-item">
+                            <!-- Tool Icon Placeholder - Replace with actual logo SVG -->
+                            <svg class="h-8 w-8 text-yellow-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M22 12c0-5.52-4.48-10-10-10S2 6.48 2 12c0 4.84 3.44 8.87 8 9.8V15h-3v-3h3v-2c0-2.76 1.67-4.25 4.08-4.25 1.15 0 2.08.09 2.37.13v2.71h-1.63c-1.21 0-1.45.58-1.45 1.43v1.83h3.19l-.52 3H14v6.8A10 10 0 0022 12z"/>
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Google Workspace</span>
+                        </li>
+
+                        <!-- Tool 3: Calendly -->
+                        <li class="tool-item">
+                            <!-- Tool Icon Placeholder - Replace with actual logo SVG -->
+                            <svg class="h-8 w-8 text-green-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M17 12h-5v5h5v-5zM16 1v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2h-1V1h-2zm3 18H5V8h14v11z"/>
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Calendly</span>
+                        </li>
+
+                        <!-- Tool 4: Trello -->
+                        <li class="tool-item">
+                            <!-- Tool Icon Placeholder - Replace with actual logo SVG -->
+                            <svg class="h-8 w-8 text-blue-700 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M7 5H5a2 2 0 00-2 2v10a2 2 0 002 2h2V5zM12 5H9v14h3V5zm5 0h-3v14h3V5zm3 0h-2v14h2a2 2 0 002-2V7a2 2 0 00-2-2z"/>
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Trello</span>
+                        </li>
+
+                        <!-- Tool 5: Asana -->
+                        <li class="tool-item">
+                            <!-- Tool Icon Placeholder - Replace with actual logo SVG -->
+                            <svg class="h-8 w-8 text-pink-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <circle cx="12" cy="5" r="3"/>
+                                <circle cx="6" cy="19" r="3"/>
+                                <circle cx="18" cy="19" r="3"/>
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Asana</span>
+                        </li>
+
+                        <!-- Tool 6: Canva -->
+                        <li class="tool-item">
+                            <!-- Tool Icon Placeholder - Replace with actual logo SVG -->
+                            <svg class="h-8 w-8 text-purple-600 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm4.5-12.5L10 11.5l1.5-1.5 5.08-5.08L16.5 7.5zM12 12l-6.5 6.5 3.5-3.5L12 12zM15 9.5l-3.5 3.5 3.5 3.5 3.5-3.5-3.5-3.5z"/>
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Canva</span>
+                        </li>
+
+                        <!-- Tool 7: Apollo -->
+                        <li class="tool-item">
+                            <!-- Tool Icon Placeholder - Replace with actual logo SVG -->
+                            <svg class="h-8 w-8 text-red-500 flex-shrink-0" fill="currentColor" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.69 6-6 6z"/>
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Apollo (CRM/Sales Tool)</span>
+                        </li>
+                    </ul>
+                    <p class="text-sm italic text-gray-500 mt-4 text-center">
+                        *Tip: Replace the SVG code above with the actual logo for each tool!*
+                    </p>
+                </div>
+
+                <!-- Skills Column -->
+                <div class="bg-white p-6 rounded-2xl shadow-xl">
+                    <h3 class="text-2xl font-bold mb-6 text-blue-600 text-center">Core Skills (Soft)</h3>
+                    <ul class="space-y-4">
+                        
+                        <!-- Skill 1 -->
+                        <li class="skill-item">
+                            <svg class="h-6 w-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Time Management: Expertly prioritizing tasks and meeting deadlines for multiple clients.</span>
+                        </li>
+
+                        <!-- Skill 2 -->
+                        <li class="skill-item">
+                            <svg class="h-6 w-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z" />
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Written and Verbal Communication: Crafting clear, professional, and concise client correspondence.</span>
+                        </li>
+
+                        <!-- Skill 3 -->
+                        <li class="skill-item">
+                            <svg class="h-6 w-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m-4 3L4 7m4 4l-4 4m8-14v2.5a4.5 4.5 0 01-9 0V7m14 0l-4 4m4 4l-4-4m-6 3H7a4.5 4.5 0 01-4.5-4.5v-2c0-.398.057-.785.161-1.153m14.717 11.233c-.029.07-.058.14-.086.21H16v-2h-2v-1h3.586a.5.5 0 00.353-.146l4.5-4.5a.5.5 0 00.146-.353V5a2 2 0 00-2-2h-3V1H9v2H6a2 2 0 00-2 2v2.5a4.5 4.5 0 014.5-4.5h3.586a.5.5 0 00.353-.146l4.5-4.5a.5.5 0 00.146-.353V5a2 2 0 00-2-2h-3V1H9v2H6a2 2 0 00-2 2v2.5a4.5 4.5 0 014.5-4.5H12a4.5 4.5 0 014.5 4.5v2.5A4.5 4.5 0 0112 14.5z" />
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Problem Solving: Proactively identifying bottlenecks and implementing solutions without constant supervision.</span>
+                        </li>
+
+                        <!-- Skill 4 -->
+                        <li class="skill-item">
+                            <svg class="h-6 w-6 text-green-600 flex-shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h-2v-4h-2V4h-2V2h2v2h2v4h2v12zm-3-4H7V4h7v12z" />
+                            </svg>
+                            <span class="text-lg font-medium text-gray-800">Human Resource Management: Basic support for onboarding, documentation, and personnel records.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Certificates Section -->
+    <section class="py-16 sm:py-24" id="certificates">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Certificates & Professional Development</h2>
+            <p class="text-xl text-center text-gray-600 mb-12 max-w-4xl mx-auto">
+                My commitment to continuous learning is backed by formal training and certifications in relevant business and software tools.
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Certificate 1 Placeholder - REPLACE IMAGE URL -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/FFD180/000?text=Certificate+of+Completion+1" 
+                         alt="Certificate of Completion for Project Management" 
+                         class="w-full h-auto object-cover border-b-2 border-yellow-400">
+                    <div class="p-4 text-center">
+                        <h3 class="text-lg font-semibold text-gray-800">Project Management (PMP Intro)</h3>
+                        <p class="text-sm text-gray-500">Issued by Coursera, 2024</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 2 Placeholder - REPLACE IMAGE URL -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/90CAF9/000?text=Certificate+of+Completion+2" 
+                         alt="Certificate of Completion for Advanced Excel" 
+                         class="w-full h-auto object-cover border-b-2 border-blue-400">
+                    <div class="p-4 text-center">
+                        <h3 class="text-lg font-semibold text-gray-800">Advanced MS Excel Mastery</h3>
+                        <p class="text-sm text-gray-500">Issued by Udemy, 2023</p>
+                    </div>
+                </div>
+
+                <!-- Certificate 3 Placeholder - REPLACE IMAGE URL -->
+                <div class="bg-white rounded-xl shadow-xl overflow-hidden transform hover:scale-[1.02] transition duration-300">
+                    <img src="https://placehold.co/600x400/B39DDB/000?text=Certificate+of+Completion+3" 
+                         alt="Certificate of Completion for Digital Marketing" 
+                         class="w-full h-auto object-cover border-b-2 border-purple-400">
+                    <div class="p-4 text-center">
+                        <h3 class="text-lg font-semibold text-gray-800">Digital Marketing Fundamentals</h3>
+                        <p class="text-sm text-gray-500">Issued by Google, 2023</p>
+                    </div>
+                </div>
+            </div>
+
+            <p class="text-md italic text-center text-gray-500 mt-12">
+                *ACTION REQUIRED: Please replace the placeholder images and update the titles/details for your actual certifications.*
+            </p>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section class="py-16 sm:py-24 bg-gray-50" id="testimonials">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-12 text-gray-800">Client Endorsements</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                    <p class="text-xl italic text-gray-700 mb-4">"Adela transformed my chaotic schedule into a predictable, efficient system. I gained back 10+ hours a week. Her attention to detail is unmatched."</p>
+                    <p class="font-bold text-blue-600">- Alex R., Marketing Director</p>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-white p-6 rounded-xl shadow-lg border-l-4 border-blue-500">
+                    <p class="text-xl italic text-gray-700 mb-4">"The best investment I've made this year. The seamless management of my client database allowed me to close three major deals without distraction."</p>
+                    <p class="font-bold text-blue-600">- Jamie L., Small Business Owner</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section class="py-16 sm:py-24" id="contact">
+        <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+            <h2 class="text-4xl font-bold text-center mb-4 text-gray-800">Ready to Reclaim Your Time?</h2>
+            <p class="text-xl text-center text-gray-600 mb-12">
+                Let's discuss how I can integrate into your business and drive efficiency.
+            </p>
+
+            <div class="bg-white p-8 rounded-2xl shadow-2xl border border-gray-100 text-center">
+                <p class="text-2xl font-bold text-gray-800 mb-6">Connect & Schedule Your Consultation</p>
+                
+                <p class="text-xl text-blue-600 mt-4 font-semibold mb-6">
+                    <a href="mailto:workwithadela@gmail.com" class="hover:underline block transition duration-150">Email Me Directly: workwithadela@gmail.com</a>
+                </p>
+                
+                <a href="https://www.linkedin.com/in/adela-zahra-317ba7365/" target="_blank" class="inline-block mt-4 px-8 py-3 text-lg font-semibold text-white header-gradient rounded-full shadow-lg hover:shadow-xl transform hover:scale-105 transition duration-300 ease-in-out">
+                    View My Professional Profile on LinkedIn
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-800 text-white py-8 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <p>&copy; 2025 Adela Virtual Assistant Services. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // --- Carousel Implementation Logic ---
+
+        // 1. Configuration: Define the images for each service carousel.
+        // ACTION REQUIRED: Replace these placeholder URLs with your actual work samples!
+        const carouselConfig = {
+            'email-inbox-carousel': [
+                { url: "https://placehold.co/800x500/A5D6A7/000?text=Inbox+Triage+System+(1)", alt: "Inbox Triage System View" },
+                { url: "https://placehold.co/800x500/5cb85c/000?text=Drafted+Response+Template+(2)", alt: "Drafted Response Template" },
+                { url: "https://placehold.co/800x500/4CAF50/000?text=Meeting+Summary+Email+(3)", alt: "Meeting Summary Email" }
+            ],
+            'scheduling-travel-carousel': [
+                { url: "https://placehold.co/800x500/81D4FA/000?text=Work+Sample%3A+Travel+Itinerary+(1)", alt: "Organized Travel Itinerary" },
+                { url: "https://placehold.co/800x500/00BCD4/000?text=Complex+Calendar+View+(2)", alt: "Complex Calendar Management" },
+                { url: "https://placehold.co/800x500/0097A7/000?text=Expense+Report+Snapshot+(3)", alt: "Travel Expense Report" }
+            ],
+            'document-data-carousel': [
+                { url: "https://placehold.co/800x500/FFCC80/000?text=Work+Sample%3A+Presentation+Design+(1)", alt: "Investor Pitch Deck Design" },
+                { url: "https://placehold.co/800x500/FF9800/000?text=Formatted+Data+Spreadsheet+(2)", alt: "Cleaned Data Spreadsheet" },
+                { url: "https://placehold.co/800x500/F57C00/000?text=Cloud+Storage+Structure+(3)", alt: "Organized Cloud Storage" }
+            ],
+            'social-media-carousel': [
+                { url: "https://placehold.co/800x500/C5CAE9/000?text=Work+Sample%3A+Social+Media+Posts+(1)", alt: "Social Media Post Examples" },
+                { url: "https://placehold.co/800x500/9FA8DA/000?text=Content+Calendar+View+(2)", alt: "Weekly Content Calendar" },
+                { url: "https://placehold.co/800x500/7986CB/000?text=Engagement+Report+Chart+(3)", alt: "Engagement Report Chart" }
+            ]
+        };
+
+        // State storage for current slide index
+        const currentIndices = {};
+
+        // 2. Core function to update the visible slide
+        function showSlide(carouselId, index) {
+            const container = document.getElementById(carouselId);
+            const slides = container.querySelectorAll('.service-card-image');
+            const dots = container.querySelectorAll('.dot');
+            
+            // If no slides, exit
+            if (slides.length === 0) return;
+
+            // Normalize index
+            let newIndex = index;
+            if (newIndex >= slides.length) {
+                newIndex = 0;
+            } else if (newIndex < 0) {
+                newIndex = slides.length - 1;
+            }
+
+            // Update state
+            currentIndices[carouselId] = newIndex;
+
+            // Hide all slides and remove active classes
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active');
+                if (i === newIndex) {
+                    slide.classList.add('active');
+                }
+            });
+
+            // Update dots
+            dots.forEach((dot, i) => {
+                dot.classList.remove('active');
+                if (i === newIndex) {
+                    dot.classList.add('active');
+                }
+            });
+        }
+
+        // 3. Function to start the slideshow rotation
+        function startCarousel(carouselId) {
+            setInterval(() => {
+                let nextIndex = currentIndices[carouselId] + 1;
+                showSlide(carouselId, nextIndex);
+            }, 4000); // Cycles every 4 seconds
+        }
+
+        // 4. Initialization: Builds the HTML elements and starts the timers
+        function initCarousels() {
+            for (const carouselId in carouselConfig) {
+                const images = carouselConfig[carouselId];
+                const container = document.getElementById(carouselId);
+                const dotsContainer = document.getElementById('dots-' + carouselId);
+                
+                if (!container || images.length === 0) continue;
+
+                currentIndices[carouselId] = 0; // Initialize index
+
+                images.forEach((imgData, index) => {
+                    // Create Image Element
+                    const img = document.createElement('img');
+                    img.src = imgData.url;
+                    img.alt = imgData.alt;
+                    img.classList.add('service-card-image', 'transition-opacity', 'duration-500', 'ease-in-out');
+                    if (index === 0) {
+                        img.classList.add('active');
+                    }
+                    container.appendChild(img);
+
+                    // Create Dot Element
+                    const dot = document.createElement('span');
+                    dot.classList.add('dot');
+                    if (index === 0) {
+                        dot.classList.add('active');
+                    }
+                    dot.addEventListener('click', () => showSlide(carouselId, index));
+                    dotsContainer.appendChild(dot);
+                });
+
+                // Start the automatic rotation
+                startCarousel(carouselId);
+            }
+        }
+
+        // --- Standard Navigation/UI Logic ---
+
+        // JavaScript for mobile menu toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuButton.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when a link is clicked
+        const menuLinks = mobileMenu.querySelectorAll('a');
+        menuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Smooth scrolling for all internal links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+
+        // Initialize carousels once the page is loaded
+        window.onload = initCarousels;
+    </script>
+</body>
+</html>
